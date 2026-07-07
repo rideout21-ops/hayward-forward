@@ -1,0 +1,1131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hayward Forward, Partner Pitch System</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0a0a0a;
+    --surface: #111111;
+    --surface2: #1a1a1a;
+    --border: #2a2a2a;
+    --border-light: #333333;
+    --text: #f0ede8;
+    --muted: #888880;
+    --gold: #c8a84b;
+    --gold-light: rgba(200,168,75,0.1);
+    --gold-border: rgba(200,168,75,0.25);
+    --white: #ffffff;
+    --green: #2a6b4a;
+    --green-light: rgba(42,107,74,0.12);
+    --blue: #1a3a5c;
+    --blue-light: rgba(26,58,92,0.15);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--black);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+  }
+
+  /* NAV */
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(10,10,10,0.96);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 56px;
+  }
+
+  .nav-brand {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    letter-spacing: 0.1em;
+    color: var(--gold);
+  }
+
+  .nav-tabs { display: flex; gap: 4px; }
+
+  .nav-tab {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    cursor: pointer;
+    border: 1px solid transparent;
+    color: var(--muted);
+    transition: all 0.2s;
+    background: none;
+  }
+
+  .nav-tab:hover { color: var(--text); border-color: var(--border-light); }
+  .nav-tab.active { color: var(--gold); border-color: var(--gold-border); background: var(--gold-light); }
+
+  /* PANELS */
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  /* PANEL 1: WEBSITE / CORE PLATFORM */
+  .hero {
+    min-height: 88vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px 80px 60px;
+    position: relative;
+    overflow: hidden;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 80% 50%, rgba(200,168,75,0.06) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 60% at 20% 80%, rgba(26,58,92,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .hero-eyebrow::before { content: ''; width: 32px; height: 1px; background: var(--gold); }
+
+  .hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(52px, 8vw, 96px);
+    letter-spacing: 0.04em;
+    line-height: 0.95;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+
+  .hero h1 span { color: var(--gold); }
+
+  .hero-sub {
+    font-family: 'Libre Baskerville', serif;
+    font-size: clamp(16px, 2vw, 22px);
+    font-style: italic;
+    color: var(--muted);
+    margin-bottom: 40px;
+    max-width: 600px;
+    line-height: 1.5;
+  }
+
+  .hero-body {
+    font-size: 15px;
+    color: var(--muted);
+    max-width: 580px;
+    line-height: 1.75;
+    margin-bottom: 48px;
+  }
+
+  .hero-body strong { color: var(--text); font-weight: 500; }
+
+  .hero-ctas { display: flex; gap: 14px; flex-wrap: wrap; }
+
+  .btn-primary {
+    background: var(--gold);
+    color: var(--black);
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 14px 28px;
+    border: none;
+    cursor: pointer;
+    font-weight: 500;
+    transition: opacity 0.2s;
+  }
+
+  .btn-primary:hover { opacity: 0.85; }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--text);
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 14px 28px;
+    border: 1px solid var(--border-light);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* MISSION STRIP */
+  .mission-strip {
+    background: var(--gold);
+    padding: 20px 80px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .mission-strip p {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 15px;
+    font-style: italic;
+    color: var(--black);
+    line-height: 1.55;
+  }
+
+  .mission-strip p strong { font-style: normal; font-weight: 700; }
+
+  /* SECTIONS */
+  .section { padding: 80px; border-bottom: 1px solid var(--border); }
+
+  .section-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .section-eyebrow::before { content: ''; width: 24px; height: 1px; background: var(--gold); }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(32px, 4vw, 52px);
+    letter-spacing: 0.04em;
+    color: var(--white);
+    line-height: 1;
+    margin-bottom: 16px;
+  }
+
+  .section-body {
+    font-size: 14px;
+    color: var(--muted);
+    max-width: 560px;
+    line-height: 1.75;
+    margin-bottom: 48px;
+  }
+
+  /* BUCKET TIERS */
+  .tier { margin-bottom: 44px; }
+  .tier:last-child { margin-bottom: 0; }
+
+  .tier-head {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    margin-bottom: 18px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+    flex-wrap: wrap;
+  }
+
+  .tier-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--black);
+    background: var(--gold);
+    padding: 5px 12px;
+  }
+
+  .tier-tag.scoped { color: var(--gold); background: var(--gold-light); border: 1px solid var(--gold-border); }
+
+  .tier-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 26px;
+    letter-spacing: 0.04em;
+    color: var(--white);
+  }
+
+  .tier-desc { font-size: 12px; color: var(--muted); font-style: italic; margin-left: auto; }
+
+  /* SERVICE GRID */
+  .service-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+
+  .service-item { background: var(--surface); padding: 28px 24px; transition: background 0.2s; }
+  .service-item:hover { background: var(--surface2); }
+
+  .service-item.featured { background: var(--gold-light); }
+  .service-item.featured:hover { background: rgba(200,168,75,0.16); }
+
+  .service-flag {
+    display: inline-block;
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--black);
+    background: var(--gold);
+    padding: 2px 8px;
+    margin-bottom: 10px;
+  }
+
+  .service-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--gold);
+    margin-bottom: 10px;
+    letter-spacing: 0.1em;
+  }
+
+  .service-item h3 { font-size: 14px; font-weight: 500; color: var(--white); margin-bottom: 6px; line-height: 1.3; }
+  .service-item p { font-size: 12px; color: var(--muted); line-height: 1.6; }
+
+  .service-outcome {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--gold);
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border-light);
+  }
+
+  .service-pending {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    color: var(--muted);
+    margin-top: 8px;
+    font-style: normal;
+  }
+
+  /* EDUCATION PARTNER BLOCK */
+  .partner-block {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    overflow: hidden;
+  }
+
+  .partner-left { padding: 48px 40px; border-right: 1px solid var(--border); }
+  .partner-right { padding: 48px 40px; background: var(--surface2); }
+
+  .partner-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 12px;
+  }
+
+  .partner-left h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px;
+    letter-spacing: 0.04em;
+    color: var(--white);
+    line-height: 1;
+    margin-bottom: 16px;
+  }
+
+  .partner-left p { font-size: 13px; color: var(--muted); line-height: 1.75; margin-bottom: 24px; }
+
+  .credential-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+
+  .cred-badge {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    padding: 4px 10px;
+    background: var(--gold-light);
+    border: 1px solid var(--gold-border);
+    color: var(--gold);
+    letter-spacing: 0.08em;
+  }
+
+  .partner-right h4 { font-size: 13px; font-weight: 500; color: var(--white); margin-bottom: 20px; }
+
+  .edu-track { display: flex; flex-direction: column; gap: 12px; }
+
+  .edu-item {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    padding: 14px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+  }
+
+  .edu-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--gold);
+    padding: 2px 8px;
+    border: 1px solid var(--gold-border);
+    white-space: nowrap;
+    margin-top: 1px;
+  }
+
+  .edu-item h5 { font-size: 13px; font-weight: 500; color: var(--white); margin-bottom: 3px; }
+  .edu-item p { font-size: 11px; color: var(--muted); line-height: 1.5; }
+
+  /* STATS */
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    margin-bottom: 48px;
+  }
+
+  .stat-item { background: var(--surface); padding: 32px 24px; text-align: center; }
+
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 44px;
+    letter-spacing: 0.04em;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .stat-label { font-size: 11px; color: var(--muted); line-height: 1.5; max-width: 120px; margin: 0 auto; }
+
+  /* PANEL 2: NIL COMPANY PITCH */
+  .pitch-hero { padding: 80px; border-bottom: 1px solid var(--border); position: relative; overflow: hidden; }
+
+  .pitch-hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 50% 80% at 100% 50%, rgba(42,107,74,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .pitch-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text);
+    background: var(--green-light);
+    border: 1px solid rgba(42,107,74,0.3);
+    padding: 6px 14px;
+    margin-bottom: 32px;
+  }
+
+  .pitch-tag::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #4caf80; }
+
+  .pitch-hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(44px, 7vw, 80px);
+    letter-spacing: 0.04em;
+    line-height: 0.95;
+    color: var(--white);
+    margin-bottom: 10px;
+  }
+
+  .pitch-hero h1 em {
+    font-family: 'Libre Baskerville', serif;
+    font-style: italic;
+    color: var(--gold);
+    font-size: 0.75em;
+  }
+
+  .pitch-hero .sub { font-size: 14px; color: var(--muted); max-width: 540px; line-height: 1.75; margin-bottom: 48px; }
+
+  /* PROBLEM / SOLUTION */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    margin-bottom: 48px;
+  }
+
+  .two-col-item { background: var(--surface); padding: 36px 32px; }
+  .two-col-item.right { background: var(--surface2); }
+
+  .col-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border-light);
+  }
+
+  .col-label.problem { color: #c0504a; }
+  .col-label.solution { color: #4caf80; }
+
+  .two-col-item h3 { font-size: 17px; font-weight: 500; color: var(--white); margin-bottom: 12px; line-height: 1.3; }
+  .two-col-item p { font-size: 13px; color: var(--muted); line-height: 1.7; margin-bottom: 16px; }
+
+  .bullet-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+
+  .bullet-list li { font-size: 13px; color: var(--text); padding-left: 16px; position: relative; line-height: 1.55; }
+
+  .bullet-list li::before { content: '\2192'; position: absolute; left: 0; font-size: 11px; color: var(--gold); }
+
+  /* VALUE PROPS */
+  .value-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 48px; }
+
+  .value-card { background: var(--surface); border: 1px solid var(--border); padding: 28px 24px; transition: border-color 0.2s; }
+  .value-card:hover { border-color: var(--gold-border); }
+
+  .value-icon { font-size: 24px; margin-bottom: 12px; }
+  .value-card h3 { font-size: 14px; font-weight: 500; color: var(--white); margin-bottom: 8px; line-height: 1.3; }
+  .value-card p { font-size: 12px; color: var(--muted); line-height: 1.65; }
+
+  /* QUOTE BLOCK */
+  .quote-block { border-left: 3px solid var(--gold); padding: 24px 32px; background: var(--gold-light); margin-bottom: 48px; }
+
+  .quote-block p {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 16px;
+    font-style: italic;
+    color: var(--text);
+    line-height: 1.7;
+    margin-bottom: 10px;
+  }
+
+  .quote-block cite {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-style: normal;
+  }
+
+  /* CTA BLOCK */
+  .cta-block {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 40px;
+  }
+
+  .cta-block h3 { font-family: 'Bebas Neue', sans-serif; font-size: 32px; letter-spacing: 0.04em; color: var(--white); margin-bottom: 8px; }
+  .cta-block p { font-size: 13px; color: var(--muted); max-width: 400px; line-height: 1.65; }
+
+  .cta-contact { text-align: right; flex-shrink: 0; }
+  .cta-contact p { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--muted); margin-bottom: 4px; }
+  .cta-contact a { color: var(--gold); text-decoration: none; font-size: 14px; font-weight: 500; }
+
+  /* PANEL 3: AGENCY PITCH */
+  .agency-hero { padding: 80px; border-bottom: 1px solid var(--border); position: relative; overflow: hidden; }
+
+  .agency-hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 50% 80% at 100% 50%, rgba(26,58,92,0.15) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .agency-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text);
+    background: var(--blue-light);
+    border: 1px solid rgba(26,58,92,0.4);
+    padding: 6px 14px;
+    margin-bottom: 32px;
+  }
+
+  .agency-tag::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #4a8cc0; }
+
+  /* DIFFERENTIATOR TABLE */
+  .diff-table { width: 100%; border-collapse: collapse; border: 1px solid var(--border); margin-bottom: 48px; }
+
+  .diff-table th {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 14px 20px;
+    text-align: left;
+    background: var(--surface2);
+    border-bottom: 1px solid var(--border);
+    color: var(--muted);
+  }
+
+  .diff-table th:first-child { color: var(--muted); }
+  .diff-table th:nth-child(2) { color: #c0504a; }
+  .diff-table th:nth-child(3) { color: #4caf80; }
+
+  .diff-table td {
+    padding: 14px 20px;
+    font-size: 13px;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--muted);
+    vertical-align: top;
+    line-height: 1.55;
+  }
+
+  .diff-table tr:last-child td { border-bottom: none; }
+  .diff-table td:first-child { color: var(--text); font-weight: 500; width: 220px; }
+  .diff-table td:nth-child(2) { color: #c0504a; opacity: 0.75; }
+  .diff-table td:nth-child(3) { color: #4caf80; }
+
+  /* PARTNERSHIP MODEL */
+  .partnership-steps { display: flex; flex-direction: column; gap: 0; border: 1px solid var(--border); overflow: hidden; margin-bottom: 48px; }
+
+  .ps-step { display: grid; grid-template-columns: 60px 1fr; border-bottom: 1px solid var(--border); }
+  .ps-step:last-child { border-bottom: none; }
+
+  .ps-num {
+    background: var(--surface2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 24px;
+    color: var(--gold);
+    border-right: 1px solid var(--border);
+    padding: 24px 0;
+  }
+
+  .ps-content { background: var(--surface); padding: 22px 28px; }
+  .ps-content h4 { font-size: 14px; font-weight: 500; color: var(--white); margin-bottom: 6px; }
+  .ps-content p { font-size: 13px; color: var(--muted); line-height: 1.65; }
+
+  /* FOOTER */
+  .pitch-footer {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    padding: 32px 80px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .pitch-footer-brand { font-family: 'Bebas Neue', sans-serif; font-size: 18px; letter-spacing: 0.1em; color: var(--gold); }
+  .pitch-footer-contact { display: flex; gap: 32px; }
+
+  .footer-item p:first-child {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 3px;
+  }
+
+  .footer-item p:last-child { font-size: 12px; color: var(--text); }
+  .footer-item a { color: var(--gold); text-decoration: none; }
+
+  @media (max-width: 768px) {
+    .hero, .section, .pitch-hero, .agency-hero { padding: 40px 24px; }
+    .service-grid, .value-grid, .two-col { grid-template-columns: 1fr; }
+    .partner-block { grid-template-columns: 1fr; }
+    .stats-row { grid-template-columns: repeat(2,1fr); }
+    .cta-block { flex-direction: column; align-items: flex-start; }
+    .cta-contact { text-align: left; }
+    .mission-strip, .pitch-footer { padding: 20px 24px; }
+    .pitch-footer { flex-direction: column; gap: 20px; align-items: flex-start; }
+    .pitch-footer-contact { flex-wrap: wrap; gap: 16px; }
+    .nav { padding: 0 16px; }
+    .nav-brand { font-size: 16px; }
+    .nav-tab { padding: 6px 10px; font-size: 9px; }
+    .tier-desc { margin-left: 0; width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-brand">Hayward Forward</div>
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="switchPanel('website')">Platform Overview</button>
+    <button class="nav-tab" onclick="switchPanel('nil')">NIL Companies</button>
+    <button class="nav-tab" onclick="switchPanel('agency')">Agencies</button>
+  </div>
+</nav>
+
+
+<!-- PANEL 1: WEBSITE / PLATFORM OVERVIEW -->
+<div class="panel active" id="panel-website">
+
+  <div class="hero">
+    <div class="hero-eyebrow">End-to-End NIL Infrastructure &amp; Athlete Development</div>
+    <h1>YOUR GAME GETS<br>YOU IN THE <span>ROOM.</span><br>YOUR BRAND KEEPS<br>YOU THERE.</h1>
+    <p class="hero-sub">Athletes who invest in their brand early are not just building a following. They are building a business.</p>
+    <p class="hero-body">
+      For too long, student-athletes have been left to figure it out alone, posting without strategy, missing deals, and leaving real money on the table. <strong>No infrastructure. No guidance. No system.</strong><br><br>
+      At Hayward Forward, we provide end-to-end NIL infrastructure, athlete development, and revenue generation for athletes and agencies. We build the systems, tell the stories, and close the deals that turn athletes into brands, and brands into businesses.
+    </p>
+    <div class="hero-ctas">
+      <button class="btn-primary" onclick="switchPanel('nil')">For NIL Companies</button>
+      <button class="btn-outline" onclick="switchPanel('agency')">For Agencies</button>
+    </div>
+  </div>
+
+  <div class="mission-strip">
+    <p><strong>Our Mission:</strong> At Hayward Forward, we are dedicated to empowering student-athletes by providing mentorship, life skills development, NIL education, branding support, and meaningful opportunities that prepare them for success both during and after athletics.</p>
+  </div>
+
+  <!-- Stats -->
+  <div class="section">
+    <div class="section-eyebrow">The Opportunity</div>
+    <div class="section-title">THE NIL LANDSCAPE<br>IS GROWING FAST</div>
+    <div class="stats-row">
+      <div class="stat-item">
+        <div class="stat-num">$1.7B+</div>
+        <div class="stat-label">Projected NIL market value in 2026</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">500K+</div>
+        <div class="stat-label">College athletes now eligible for NIL deals</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">60+</div>
+        <div class="stat-label">Confirmed athletes at Hayward Forward NIL Mixer events</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">90</div>
+        <div class="stat-label">Day structured development program per athlete</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Services: two buckets -->
+  <div class="section">
+    <div class="section-eyebrow">What We Do</div>
+    <div class="section-title">END-TO-END<br>INFRASTRUCTURE, IN TWO TIERS</div>
+    <p class="section-body">We build every layer of the system. Foundation is the operational engine that makes the business run. Scoped to Fit is the set of differentiators that make an agency or company stand out and command better deals.</p>
+
+    <!-- Bucket 1: Foundation -->
+    <div class="tier">
+      <div class="tier-head">
+        <span class="tier-tag">Bucket 1</span>
+        <span class="tier-name">Foundation</span>
+        <span class="tier-desc">The operational engine. Start here.</span>
+      </div>
+      <div class="service-grid">
+        <div class="service-item">
+          <div class="service-num">01</div>
+          <h3>Athlete Pipeline &amp; Onboarding</h3>
+          <p>CRM setup, intake workflows, centralized tracking, and communication systems that scale.</p>
+          <div class="service-outcome">&#8594; Seamless pipeline from first contact to activation</div>
+        </div>
+        <div class="service-item">
+          <div class="service-num">02</div>
+          <h3>NIL Deal Sourcing &amp; Brand Partnerships</h3>
+          <p>Brand matching, pitch development, deal negotiation, execution, and ongoing partnership management.</p>
+          <div class="service-outcome">&#8594; Consistent, revenue-driving deals</div>
+        </div>
+        <div class="service-item featured">
+          <span class="service-flag">Signature</span>
+          <div class="service-num">03</div>
+          <h3>Internship Program Build + Management</h3>
+          <p>We build and run your intern pipeline: trained, low-cost operational muscle that takes busywork off your team, plus a talent feeder that grows your bench. We run this so you do not have to.</p>
+          <div class="service-pending">[intern count, hours contributed, and cost saved: pending]</div>
+          <div class="service-outcome">&#8594; A repeatable pipeline you can run locally</div>
+        </div>
+        <div class="service-item">
+          <div class="service-num">04</div>
+          <h3>Athlete Engagement &amp; Relationship Management</h3>
+          <p>Retention systems, proactive communication, and accountability so athletes stay active and partnerships stick.</p>
+          <div class="service-outcome">&#8594; Relationships that last, not one-time placements</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bucket 2: Scoped to Fit -->
+    <div class="tier">
+      <div class="tier-head">
+        <span class="tier-tag scoped">Bucket 2</span>
+        <span class="tier-name">Scoped to Fit</span>
+        <span class="tier-desc">The differentiators that make you stand out.</span>
+      </div>
+      <div class="service-grid">
+        <div class="service-item">
+          <div class="service-num">05</div>
+          <h3>Athlete Acquisition &amp; Recruiting</h3>
+          <p>Athlete sourcing, coach relationships, outreach systems, and ideal athlete profile development.</p>
+          <div class="service-outcome">&#8594; Steady flow of high-value athletes</div>
+        </div>
+        <div class="service-item">
+          <div class="service-num">06</div>
+          <h3>Event Strategy &amp; Execution</h3>
+          <p>NIL events, brand-athlete activations, logistics, on-site execution, and content capture.</p>
+          <div class="service-outcome">&#8594; Experiences that drive visibility and opportunity</div>
+        </div>
+        <div class="service-item">
+          <div class="service-num">07</div>
+          <h3>Education &amp; Athlete Development</h3>
+          <p>NIL education, financial literacy, personal branding, media training, and career workshops, powered by G-Ride Coaching.</p>
+          <div class="service-outcome">&#8594; Athletes ready for long-term success</div>
+        </div>
+        <div class="service-item">
+          <div class="service-num">08</div>
+          <h3>Content Production &amp; Athlete Branding</h3>
+          <p>Brand strategy, creative direction, production management, and consistent content delivery.</p>
+          <div class="service-outcome">&#8594; Strong, consistent athlete brands</div>
+        </div>
+        <div class="service-item">
+          <div class="service-num">09</div>
+          <h3>Business Development &amp; Strategic Partnerships</h3>
+          <p>New revenue channels, agency and brand relationships, and strategic partnerships that expand what you can offer.</p>
+          <div class="service-outcome">&#8594; Growth beyond the core roster</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Education Partner Block -->
+  <div class="section">
+    <div class="section-eyebrow">Education Partner</div>
+    <div class="section-title">POWERED BY<br>EXPERT CURRICULUM</div>
+    <p class="section-body">Hayward Forward's athlete education programming is built in partnership with G-Ride Coaching, a specialized personal development and life skills coaching brand with 26 years of financial services expertise.</p>
+    <div class="partner-block">
+      <div class="partner-left">
+        <div class="partner-label">Education Partner</div>
+        <h3>G-Ride Coaching</h3>
+        <p>G-Ride Coaching brings institutional-grade financial literacy and personal development curriculum to Hayward Forward athletes. Founded by Greg Rideout, a 26-year veteran of the financial services and insurance industry, the curriculum is built specifically for student athletes ages 18 to 22.</p>
+        <div class="credential-row">
+          <span class="cred-badge">CLU</span>
+          <span class="cred-badge">ChFC</span>
+          <span class="cred-badge">RICP</span>
+          <span class="cred-badge">MBA</span>
+        </div>
+        <p style="font-size:12px; font-style:italic; color:var(--gold);">"26 years. Four professional designations. One mission: teach athletes what the financial system never told them."</p>
+      </div>
+      <div class="partner-right">
+        <div class="partner-label">Education Track, High Level</div>
+        <h4>What Athletes Learn</h4>
+        <div class="edu-track">
+          <div class="edu-item">
+            <span class="edu-num">Track 1</span>
+            <div>
+              <h5>Money Moves, Financial Literacy</h5>
+              <p>Credit, budgeting, NIL tax planning, and wealth-building fundamentals. Three progressive sessions.</p>
+            </div>
+          </div>
+          <div class="edu-item">
+            <span class="edu-num">Track 2</span>
+            <div>
+              <h5>Your Brand Is Your Business</h5>
+              <p>Personal brand, professional presence, social media strategy, NIL positioning, and high-pressure communication.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pitch-footer">
+    <div class="pitch-footer-brand">Hayward Forward</div>
+    <div class="pitch-footer-contact">
+      <div class="footer-item"><p>Website</p><p><a href="https://haywardforward.net">haywardforward.net</a></p></div>
+      <div class="footer-item"><p>Education Partner</p><p><a href="mailto:Greg@gridecoaching.com">G-Ride Coaching</a></p></div>
+    </div>
+  </div>
+</div>
+
+
+<!-- PANEL 2: NIL COMPANY PITCH -->
+<div class="panel" id="panel-nil">
+
+  <div class="pitch-hero">
+    <div class="pitch-tag">For NIL Companies &amp; Brand Partners</div>
+    <h1>SMARTER ATHLETES.<br>STRONGER <em>PARTNERSHIPS.</em><br>BETTER ROI.</h1>
+    <p class="sub">When you invest in a student-athlete's NIL, you are betting on their professionalism, their brand, and their ability to represent yours. Hayward Forward makes sure that bet pays off, by building athletes into prepared, educated, business-ready partners before they ever sign a deal.</p>
+    <div class="hero-ctas">
+      <button class="btn-primary">Request a Partner Conversation</button>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-eyebrow">The Problem We Solve For You</div>
+    <div class="section-title">THE GAP BETWEEN<br>TALENT AND READINESS</div>
+    <div class="two-col">
+      <div class="two-col-item">
+        <div class="col-label problem">Without Hayward Forward</div>
+        <h3>Athletes who are talented but unprepared</h3>
+        <ul class="bullet-list">
+          <li>Athletes do not understand brand expectations or professional communication</li>
+          <li>NIL deals fall through or underdeliver because athletes lack business fundamentals</li>
+          <li>Companies spend time educating athletes instead of activating them</li>
+          <li>Compliance and financial missteps create legal and reputational risk</li>
+          <li>High turnover: athletes burn out, disappear, or fail to follow through</li>
+        </ul>
+      </div>
+      <div class="two-col-item right">
+        <div class="col-label solution">With Hayward Forward</div>
+        <h3>Athletes who show up as business partners</h3>
+        <ul class="bullet-list">
+          <li>Athletes understand brand representation, content strategy, and professional expectations</li>
+          <li>Financial literacy training means athletes treat NIL income responsibly, reducing risk for all parties</li>
+          <li>Onboarding systems get athletes activated faster with less friction</li>
+          <li>Education programming creates athletes who understand and value long-term partnerships</li>
+          <li>Consistent pipeline of prepared, vetted athletes ready to represent your brand</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-eyebrow">Why Partner With Us</div>
+    <div class="section-title">WHAT HAYWARD FORWARD<br>DELIVERS TO YOUR BRAND</div>
+    <div class="value-grid">
+      <div class="value-card">
+        <div class="value-icon">&#127919;</div>
+        <h3>Athlete Matching &amp; Vetting</h3>
+        <p>We source and vet athletes against your brand criteria: audience demographics, values alignment, content quality, and professional readiness. No guesswork.</p>
+      </div>
+      <div class="value-card">
+        <div class="value-icon">&#128203;</div>
+        <h3>Deal Structure &amp; Execution</h3>
+        <p>End-to-end deal management: pitch development, negotiation, contracts, activation, and ongoing partnership tracking. We handle the infrastructure so you focus on the brand relationship.</p>
+      </div>
+      <div class="value-card">
+        <div class="value-icon">&#127891;</div>
+        <h3>Educated, Business-Ready Athletes</h3>
+        <p>Every Hayward Forward athlete goes through our proprietary education programming: financial literacy, brand management, and professional communication. Powered by G-Ride Coaching.</p>
+      </div>
+      <div class="value-card">
+        <div class="value-icon">&#128241;</div>
+        <h3>Content Strategy &amp; Production</h3>
+        <p>We build athlete brands with strategy, creative direction, and consistent content. Your brand activation lands with an athlete who already has an audience and knows how to use it.</p>
+      </div>
+      <div class="value-card">
+        <div class="value-icon">&#127967;</div>
+        <h3>Event Activation</h3>
+        <p>NIL mixers, brand-athlete events, and activations that create real visibility. Our August Nashville NIL Mixer alone reached 60+ confirmed athletes. We create moments that convert.</p>
+      </div>
+      <div class="value-card">
+        <div class="value-icon">&#128260;</div>
+        <h3>Long-Term Pipeline Access</h3>
+        <p>One partnership with Hayward Forward gives you ongoing access to a growing roster of vetted, educated, prepared athletes, not just a one-time placement.</p>
+      </div>
+    </div>
+
+    <div class="quote-block">
+      <p>"Your Game Gets You in the Room. Your Brand Keeps You There. At Hayward Forward, we make sure the athletes you partner with know the difference, and show up like it."</p>
+      <cite>Julian Hayward, Founder, Hayward Forward</cite>
+    </div>
+
+    <div class="cta-block">
+      <div>
+        <h3>Ready to Partner?</h3>
+        <p>Let's talk about what a Hayward Forward partnership looks like for your brand: athlete matching, deal structure, event activation, or a full education-backed NIL program.</p>
+      </div>
+      <div class="cta-contact">
+        <p>Get in touch</p>
+        <a href="https://haywardforward.net/contact/">haywardforward.net/contact</a>
+        <p style="margin-top:8px; font-size:11px; color:var(--muted);">Education partner: Greg@gridecoaching.com</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="pitch-footer">
+    <div class="pitch-footer-brand">Hayward Forward</div>
+    <div class="pitch-footer-contact">
+      <div class="footer-item"><p>Website</p><p><a href="https://haywardforward.net">haywardforward.net</a></p></div>
+      <div class="footer-item"><p>Education Partner</p><p>G-Ride Coaching, Greg Rideout, CLU, ChFC, RICP, MBA</p></div>
+    </div>
+  </div>
+</div>
+
+
+<!-- PANEL 3: AGENCY PITCH -->
+<div class="panel" id="panel-agency">
+
+  <div class="agency-hero">
+    <div class="agency-tag">For Athlete Agencies &amp; Representatives</div>
+    <h1>GIVE YOUR CLIENTS<br>AN EDGE <em>NO ONE ELSE</em><br>CAN OFFER.</h1>
+    <p class="sub" style="font-size:14px; color:var(--muted); max-width:540px; line-height:1.75; margin-bottom:48px;">In a crowded agency market, the firms that win long-term do not just get their clients deals, they build them. Hayward Forward gives your agency a fully built education and development platform to offer athletes as a differentiated, high-value service.</p>
+    <div class="hero-ctas">
+      <button class="btn-primary">Schedule a Partnership Call</button>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-eyebrow">The Competitive Reality</div>
+    <div class="section-title">WHAT SEPARATES<br>YOUR AGENCY FROM THE REST</div>
+    <table class="diff-table">
+      <thead>
+        <tr>
+          <th>Capability</th>
+          <th>Most Agencies</th>
+          <th>Agency + Hayward Forward</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>NIL deal sourcing</td>
+          <td>&#10003; Standard offering</td>
+          <td>&#10003; Plus athlete education on deal management</td>
+        </tr>
+        <tr>
+          <td>Financial literacy for athletes</td>
+          <td>&#10007; Not offered</td>
+          <td>&#10003; Full 3-session curriculum via G-Ride Coaching</td>
+        </tr>
+        <tr>
+          <td>Personal brand development</td>
+          <td>Basic guidance only</td>
+          <td>&#10003; Structured program: platform, content, positioning</td>
+        </tr>
+        <tr>
+          <td>NIL tax &amp; income planning education</td>
+          <td>&#10007; Referred out</td>
+          <td>&#10003; Built into athlete onboarding, 26yr financial expertise</td>
+        </tr>
+        <tr>
+          <td>Professional communication training</td>
+          <td>&#10007; Not offered</td>
+          <td>&#10003; Media readiness, sponsor communication, high-pressure scenarios</td>
+        </tr>
+        <tr>
+          <td>Intern pipeline for your firm</td>
+          <td>&#10007; Build it yourself</td>
+          <td>&#10003; We build and run a trained intern pipeline you can offer locally</td>
+        </tr>
+        <tr>
+          <td>Event access &amp; NIL activation</td>
+          <td>Ad hoc</td>
+          <td>&#10003; Structured events: Nashville NIL Mixer and beyond</td>
+        </tr>
+        <tr>
+          <td>Life skills beyond sport</td>
+          <td>&#10007; Out of scope</td>
+          <td>&#10003; Core mission: career, money, brand, mental readiness</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section">
+    <div class="section-eyebrow">How It Works</div>
+    <div class="section-title">THE PARTNERSHIP<br>MODEL</div>
+    <p class="section-body">Hayward Forward integrates directly with your agency, not as a competitor, but as the infrastructure layer that makes your athlete roster more valuable and your firm more differentiated.</p>
+    <div class="partnership-steps">
+      <div class="ps-step">
+        <div class="ps-num">1</div>
+        <div class="ps-content">
+          <h4>Your Athletes Enter the Hayward Forward Development Track</h4>
+          <p>Athletes from your roster enroll in the 90-day Hayward Forward program: education sessions, brand development, NIL positioning, and life skills training. They come out the other side more prepared, more marketable, and more valuable to sponsors.</p>
+        </div>
+      </div>
+      <div class="ps-step">
+        <div class="ps-num">2</div>
+        <div class="ps-content">
+          <h4>Education Programming Delivered by a Credentialed Expert</h4>
+          <p>Financial literacy and personal development curriculum is delivered by Greg Rideout of G-Ride Coaching: CLU, ChFC, RICP, MBA, 26 years in financial services. This is not a generic workshop. It is institutional-grade expertise built specifically for this audience.</p>
+        </div>
+      </div>
+      <div class="ps-step">
+        <div class="ps-num">3</div>
+        <div class="ps-content">
+          <h4>Your Agency Offers It as a Premium Value-Add</h4>
+          <p>You position Hayward Forward's education and development platform as part of what your agency delivers, a service no competitor offers. Athletes who are financially literate, brand-ready, and professionally prepared are more attractive to sponsors and command better deals.</p>
+        </div>
+      </div>
+      <div class="ps-step">
+        <div class="ps-num">4</div>
+        <div class="ps-content">
+          <h4>Everyone Wins: Athletes, Agencies, and Brands</h4>
+          <p>Your clients get better outcomes. Your agency gets a differentiated offering. Sponsors get better-prepared athlete partners. And Hayward Forward continues building an ecosystem where student-athletes actually have the tools they need to succeed.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="quote-block">
+      <p>"Hayward Forward was born from a deeply personal understanding of what student-athletes truly need, and what the NIL space has largely failed to provide. Where most organizations prioritized transactions and financial gain, we saw something missing: genuine, holistic advocacy."</p>
+      <cite>Julian Hayward, Founder, Hayward Forward</cite>
+    </div>
+
+    <div class="value-grid">
+      <div class="value-card">
+        <div class="value-icon">&#127942;</div>
+        <h3>Differentiated Agency Offering</h3>
+        <p>No other agency in your market is offering a full education and development platform built by a 26-year financial services professional. That is a positioning advantage in every prospecting conversation.</p>
+      </div>
+      <div class="value-card">
+        <div class="value-icon">&#128188;</div>
+        <h3>Clients Who Perform Better</h3>
+        <p>Educated athletes understand NIL income, tax obligations, brand representation, and professional communication. They perform better in partnerships, which means better results and longer relationships.</p>
+      </div>
+      <div class="value-card">
+        <div class="value-icon">&#129309;</div>
+        <h3>Built-In Referral Pipeline</h3>
+        <p>Athletes who go through the Hayward Forward program talk. Parents tell other parents. The education experience becomes a referral engine for your agency: athletes seek out firms that offer this level of support.</p>
+      </div>
+    </div>
+
+    <div class="cta-block">
+      <div>
+        <h3>Let's Build Something Together</h3>
+        <p>If you are an agency looking to differentiate your offering, better prepare your athlete clients, and give them access to expert education they cannot get anywhere else, let's talk about what a Hayward Forward partnership looks like.</p>
+      </div>
+      <div class="cta-contact">
+        <p>Get in touch</p>
+        <a href="https://haywardforward.net/contact/">haywardforward.net/contact</a>
+        <p style="margin-top:8px; font-size:11px; color:var(--muted);">Education: Greg@gridecoaching.com</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="pitch-footer">
+    <div class="pitch-footer-brand">Hayward Forward</div>
+    <div class="pitch-footer-contact">
+      <div class="footer-item"><p>Website</p><p><a href="https://haywardforward.net">haywardforward.net</a></p></div>
+      <div class="footer-item"><p>Education Partner</p><p>G-Ride Coaching, Greg Rideout, CLU, ChFC, RICP, MBA</p></div>
+    </div>
+  </div>
+</div>
+
+<script>
+  function switchPanel(name) {
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+    document.getElementById('panel-' + name).classList.add('active');
+    event.target.classList.add('active');
+    window.scrollTo({ top: 56, behavior: 'smooth' });
+  }
+</script>
+
+</body>
+</html>
